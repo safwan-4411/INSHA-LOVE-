@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Insha ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Georgia,serif;
+  background:radial-gradient(circle,#ff758c,#ff7eb3);
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  width:90%;
+  max-width:400px;
+}
+
+h1{
+  font-size:1.8rem;
+  margin-bottom:20px;
+}
+
+button{
+  padding:14px 30px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.hidden{display:none}
+
+/* BAR */
+.bar-wrapper{
+  position:relative;
+  margin-top:30px;
+}
+
+.percent{
+  position:absolute;
+  top:-35px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:1.4rem;
+  font-weight:bold;
+}
+
+.bar-box{
+  width:100%;
+  height:26px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.3);
+  overflow:visible;
+  position:relative;
+}
+
+.bar-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#fff,#ffe1e1);
+  border-radius:20px;
+  transition:width 0.1s linear;
+}
+
+/* CRACK */
+.bar-box.crack{
+  animation:shake 0.4s infinite;
+}
+
+.bar-box.crack::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  width:4px;
+  height:100%;
+  background:white;
+  transform:rotate(12deg);
+  box-shadow:0 0 15px white;
+}
+
+.bar-fill.breaking{
+  box-shadow:0 0 30px 10px rgba(255,255,255,0.8);
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  50%{transform:translateX(4px)}
+  75%{transform:translateX(-4px)}
+  100%{transform:translateX(0)}
+}
+
+/* MESSAGE */
+.message{
+  margin-top:18px;
+  font-size:1.1rem;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:float 2.5s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1 id="title">Insha, do you know how much I love you? ❤️</h1>
+  <button id="startBtn">Show Me ❤️</button>
+
+  <div id="barSection" class="hidden">
+    <div class="bar-wrapper">
+      <div class="percent" id="percent">0%</div>
+      <div class="bar-box" id="barBox">
+        <div class="bar-fill" id="bar"></div>
+      </div>
+    </div>
+    <div class="message" id="msg"></div>
+  </div>
+
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const barSection = document.getElementById("barSection");
+const bar = document.getElementById("bar");
+const percent = document.getElementById("percent");
+const msg = document.getElementById("msg");
+const barBox = document.getElementById("barBox");
+
+startBtn.onclick = () => {
+  startBtn.style.display = "none";
+  barSection.classList.remove("hidden");
+  startLove();
+};
+
+function startLove(){
+  let value = 0;
+  const max = 1000;
+
+  const interval = setInterval(() => {
+    value += 5;
+
+    if(value <= 100){
+      bar.style.width = value + "%";
+    } else {
+      bar.style.width = (100 + (value - 100) * 0.5) + "%";
+      bar.classList.add("breaking");
+    }
+
+    percent.textContent = value + "%";
+
+    if(value === 100){
+      barBox.classList.add("crack");
+      msg.textContent = "It broke… but my love didn’t 💥❤️";
+    }
+    else if(value > 100 && value < 300){
+      msg.textContent = "Love beyond limits 💫";
+    }
+    else if(value >= 300 && value < 700){
+      msg.textContent = "No bar can contain this ❤️";
+    }
+    else if(value >= 700){
+      msg.textContent = "I love you endlessly, Insha ❤️";
+    }
+
+    spawnHeart();
+
+    if(value >= max){
+      clearInterval(interval);
+      percent.textContent = "∞% ❤️";
+    }
+  }, 80);
+}
+
+function spawnHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.top = "100vh";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),2500);
+}
+</script>
+
+</body>
+</html>
